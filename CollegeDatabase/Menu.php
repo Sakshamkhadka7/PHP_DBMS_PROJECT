@@ -30,8 +30,8 @@
 
    <h1>Click here </h1>
     <div class="menu">
-        <a href=""> Login  </a>
-         <a href=""> Register  </a>
+        <a href="Login.php"> Login  </a>
+         <a href="Register.php"> Register  </a>
           <a href=""> Welcome </a>
           
 </div>

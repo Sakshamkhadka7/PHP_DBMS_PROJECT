@@ -1,33 +1,48 @@
+<?php
+session_start();
+
+if (isset($_SESSION['logged_in'])) {
+    header("Location: Welcome.php");
+    exit();
+}
+
+if (isset($_POST['login'])) {
+    $conn = mysqli_connect("localhost","root","","studentdbms");
+    if (!$conn) { die("Connection failed: ".mysqli_connect_error()); }
+
+    $email = $_POST['email'];
+    $password = $_POST['password'];
+
+    $sql = "SELECT * FROM studentbcsit WHERE Email='$email'";
+    $result = mysqli_query($conn,$sql);
+
+    if (mysqli_num_rows($result) > 0) {
+        $row = mysqli_fetch_assoc($result);
+        if ($password === $row['Password']) {
+            $_SESSION['logged_in'] = true;
+            header("Location: Welcome.php");
+            exit();
+        } else {
+            echo "<script>alert('Incorrect Password');</script>";
+        }
+    } else {
+        echo "<script>alert('Email not found');</script>";
+    }
+}
+?>
+
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<title>Login</title>
 </head>
 <body>
-    <form action="POST" class="form">
-  <table  cellpadding="10">
-    <tr>
-      <td><label for="name">Enter your Name:</label></td>
-      <td><input type="text" name="first" id="name" /></td>
-    </tr>
-
-    <tr>
-      <td><label for="lastName">Enter your Last Name:</label></td>
-      <td><input type="text" name="last" id="lastName" /></td>
-    </tr>
-
-    <tr>
-      <td><label for="address">Enter your Address:</label></td>
-      <td><input type="text" name="address" id="address" /></td>
-    </tr>
-
-    <tr>
-      <td><label for="num">Enter your Number:</label></td>
-      <td><input type="number" name="num" id="num" /></td>
-    </tr>
-  </table>
+<h2>Login</h2>
+<form method="POST" action="">
+<input type="email" name="email" placeholder="Email" required><br>
+<input type="password" name="password" placeholder="Password" required><br>
+<input type="submit" name="login" value="Login">
 </form>
+<p>Don't have account? <a href="Register.php">Register here</a></p>
 </body>
 </html>
